@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prajwal Lukose — Interactive Graphic Novel Portfolio (Issue No. 001)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F2EBDD',
+        'on-paper': '#171717',
+        'ink': '#171717',
+        'on-ink': '#F2EBDD',
+        'burnt-orange': '#C75B35',
+        'burnt-orange-deep': '#953A19',
+        'on-burnt-orange-deep': '#FFFBFB',
+        'muted-beige': '#D9CCB6',
+        'on-muted-beige': '#171717',
+        'muted-grey': '#5F5E5E',
+        'paper-elevated': '#F7F0E2',
+        'paper-recessed': '#E9E2D4',
+        'ink-soft': '#313030',
+        'light-primary': '#171717',
+        'light-on-primary': '#F2EBDD',
+        'light-secondary': '#953A19',
+        'light-on-secondary': '#FFFBFB',
+        'light-surface': '#F2EBDD',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#D9CCB6',
+        'light-on-surface-variant': '#313030',
+        'light-outline': '#171717',
+        'light-outline-variant': '#959084',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '84px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'ink-snap': '140ms',
+        'panel-reveal': '420ms',
+        'drawer-slide': '280ms',
+      },
+      transitionDelay: {
+        'ink-snap': '0ms',
+        'panel-reveal': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'ink-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Commissioner:wght@400;500;600;700&amp;family=Cormorant:ital,wght@0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">\n
+</head>
+<body class="paper-grain text-ink font-body min-h-screen overflow-x-hidden selection:bg-burnt-orange-deep selection:text-on-burnt-orange-deep" data-stitch-vh="min-h-screen===min-h-screen">
+
+  <!-- STICKY EDITORIAL NAVIGATION + CHAPTER PROGRESS -->
+  <header class="sticky top-0 z-40 bg-paper border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Logo -->
+      <a href="#home" class="inline-flex items-center gap-gutter-sm group">
+        <span class="bg-ink text-paper font-display text-title-lg px-2.5 py-0.5 tracking-wider">PL</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-widest text-ink">PRAJWAL LUKOSE</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary chapters" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#home" data-nav-link="home" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">HOME</a>
+        <a href="#story" data-nav-link="story" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">STORY</a>
+        <a href="#skills" data-nav-link="skills" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">SKILLS</a>
+        <a href="#work" data-nav-link="work" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">WORK</a>
+        <a href="#experience" data-nav-link="experience" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">EXPERIENCE</a>
+        <a href="#about" data-nav-link="about" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">ABOUT</a>
+        <a href="#contact" data-nav-link="contact" class="font-label text-label-lg uppercase text-ink hover:text-burnt-orange-deep transition-colors duration-ink-snap">CONTACT</a>
+      </nav>
+
+      <!-- Menu Indicator & Mobile Trigger -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:flex items-center gap-gutter-xs border border-ink px-2.5 py-1 bg-muted-beige">
+          <span class="w-2 h-2 bg-burnt-orange-deep inline-block" aria-hidden="true"></span>
+          <span id="chapter-indicator-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ink">CH. 01 — COVER</span>
+        </div>
+        <button id="open-menu-btn" type="button" aria-label="Open chapter index" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center gap-gutter-xs px-3 h-10 bg-paper text-ink border-2 border-ink hover:bg-ink hover:text-paper transition-colors duration-ink-snap">
+          <span class="font-label text-label-sm uppercase">INDEX</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter Progress Bar -->
+    <div class="w-full h-1 bg-muted-beige" aria-hidden="true">
+      <div id="scroll-progress-bar" class="h-full bg-burnt-orange-deep transition-all duration-ink-snap" style="width: 14%;"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         CHAPTER ONE — THE COVER
+         ========================================================= -->
+    <section id="home" data-chapter="CH. 01 — COVER" class="max-w-7xl mx-auto px-gutter-lg pt-10 pb-16 border-b-2 border-ink">
+      <!-- Masthead Top Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-y-2 border-ink py-2.5 mb-8 bg-paper-elevated px-gutter-md">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-burnt-orange-deep">ISSUE NO. 001</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-ink">GRAPHIC NOVEL PORTFOLIO EDITION</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-ink-soft">BENGALURU · INDIA</span>
+      </div>
+
+      <!-- Asymmetrical Graphic Novel Cover Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- Left Typography Column (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="bg-ink text-paper px-3 py-1 font-label text-label-sm uppercase">CHAPTER 01</span>
+              <span class="font-headline italic text-headline-md text-burnt-orange-deep">&#34;This is where the story begins.&#34;</span>
+            </div>
+
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-ink tracking-tight">
+              PRAJWAL<br>LUKOSE
+            </h1>
+
+            <!-- Tagline with Hand-drawn SVG Underline -->
+            <div class="relative inline-block w-fit">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg font-bold uppercase text-ink tracking-wide">
+                EVERY FRAME HAS A STORY.
+              </p>
+              <svg class="w-full h-3 text-burnt-orange-deep mt-1" viewBox="0 0 320 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8.5C74 3.5 198 2.5 318 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-soft max-w-prose mt-2">
+              Video Editor. Visual Storyteller. Creative Mind.
+            </p>
+          </div>
+
+          <!-- Cover Comic Caption Box + CTAs -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="bg-muted-beige border-2 border-ink p-gutter-md max-w-lg relative">
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep block mb-1">DIRECTOR&#39;S NOTE</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink">
+                Every cut, rhythm, and color grade is a panel in a larger narrative. Turn the page to follow the journey from newsroom scripts to cinema frames.
+              </p>
+              <!-- Hand-drawn pointer arrow -->
+              <svg class="hidden md:block w-14 h-8 text-ink absolute -right-12 top-1/2 -translate-y-1/2" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+                <path d="M2 16C18 12 40 12 58 18M58 18L49 10M58 18L48 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="#story" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-ink text-paper border-2 border-ink px-gutter-lg py-3.5 uppercase font-label text-label-lg ink-btn-shadow hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-ink-snap">
+                <span data-design-text-token="label-lg">READ MY STORY</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-paper text-ink border-2 border-ink px-gutter-lg py-3.5 uppercase font-label text-label-lg ink-btn-shadow-dark hover:bg-muted-beige hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-ink-snap">
+                <span data-design-text-token="label-lg">EXPLORE MY WORK</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">movie</span>
+              </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="flex items-center gap-gutter-sm pt-2">
+              <span class="material-symbols-outlined text-burnt-orange-deep text-xl" aria-hidden="true">south</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted-grey">SCROLL TO TURN TO CHAPTER 02</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Portrait Panel (5 cols) -->
+        <div class="lg:col-span-5 relative">
+          <div class="ink-panel bg-paper-elevated p-3 relative h-full flex flex-col justify-between">
+            <!-- Halftone corner accent -->
+            <div class="halftone-orange w-24 h-24 absolute -top-3 -right-3 -z-10" aria-hidden="true"></div>
+
+            <div class="flex items-center justify-between border-b border-ink pb-2 mb-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ink">COVER PLATE — 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-burnt-orange-deep">ED. 2026</span>
+            </div>
+
+            <div class="relative overflow-hidden border-2 border-ink bg-paper">
+              <img src="assets/prajwal-portrait.png" alt="Editorial graphic novel cover portrait of Prajwal Lukose" class="w-full h-auto object-cover block">
+              <!-- Overlapping Comic Caption Tag -->
+              <div class="bg-ink text-paper px-3 py-1.5 absolute bottom-3 left-3 border border-paper">
+                <span class="font-label text-label-sm uppercase">STARRING: PRAJWAL LUKOSE</span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-ink flex items-center justify-between">
+              <span class="font-headline italic text-body-md text-ink-soft">&#34;This is where the story begins.&#34;</span>
+              <span class="font-label text-label-sm uppercase text-ink">FIG. A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER TWO — THE ORIGIN STORY
+         ========================================================= -->
+    <section id="story" data-chapter="CH. 02 — ORIGIN" class="max-w-7xl mx-auto px-gutter-lg py-16 border-b-2 border-ink">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
+        <div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-burnt-orange-deep block mb-2">CHAPTER 02 — THE ORIGIN STORY</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink">
+            &#34;EVERY STORY STARTS SOMEWHERE.&#34;
+          </h2>
+        </div>
+        <p class="font-headline italic text-headline-md text-ink-soft max-w-md">
+          Four sequential panels tracing the shift from journalism classrooms to creative media direction.
+        </p>
+      </div>
+
+      <!-- Asymmetric 4-Panel Comic Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+        <!-- Panel 01 -->
+        <article class="md:col-span-5 ink-panel bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md reveal-panel group relative">
+          <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+            <span class="bg-ink text-paper font-label text-label-sm px-2 py-0.5 uppercase">PANEL 01</span>
+            <span class="font-label text-label-sm uppercase text-burnt-orange-deep">FOUNDATION</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md font-bold text-ink">
+              BA Journalism, Government Arts College, Bengaluru.
+            </h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+              Built a grounding in narrative structure, reporting, and visual communication—learning how a story earns attention before a single frame is cut.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-ink flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-muted-grey">BENGALURU</span>
+            <span class="panel-annotation font-headline italic text-body-md text-burnt-orange-deep">Words before frames →</span>
+          </div>
+        </article>
+
+        <!-- Panel 02 -->
+        <article class="md:col-span-7 ink-panel-orange bg-muted-beige p-gutter-lg flex flex-col justify-between gap-gutter-md reveal-panel group relative">
+          <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+            <span class="bg-burnt-orange-deep text-on-burnt-orange-deep font-label text-label-sm px-2 py-0.5 uppercase">PANEL 02</span>
+            <span class="font-label text-label-sm uppercase text-ink">FIRST NEWSROOM</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+            <div class="sm:col-span-8 flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md font-bold text-ink">
+                Started working in digital media at Janashakti Media.
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+                Stepped into fast-paced digital publishing, translating editorial scripts into visual stories built for modern audiences.
+              </p>
+            </div>
+            <div class="sm:col-span-4 border-2 border-ink bg-paper p-3 flex flex-col items-center justify-center text-center halftone-dots">
+              <span class="bg-paper border border-ink px-2 py-1 font-display text-title-lg uppercase">JANASHAKTI</span>
+              <span class="bg-paper border border-ink px-2 py-0.5 font-label text-label-sm uppercase mt-1">2023–2025</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-ink flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-ink">DIGITAL MEDIA</span>
+            <span class="panel-annotation font-headline italic text-body-md text-burnt-orange-deep">Into the edit suite →</span>
+          </div>
+        </article>
+
+        <!-- Panel 03 -->
+        <article class="md:col-span-7 ink-panel bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md reveal-panel group">
+          <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+            <span class="bg-ink text-paper font-label text-label-sm px-2 py-0.5 uppercase">PANEL 03</span>
+            <span class="font-label text-label-sm uppercase text-burnt-orange-deep">CRAFT &amp; RANGE</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md font-bold text-ink">
+              Developed experience in video editing, scripting, digital content and publishing.
+            </h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+              Owned the full arc of short- and long-form pieces—from writing the hook and pacing the timeline to finishing color and publishing across platforms.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-ink flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-muted-grey">SCRIPT → EDIT → PUBLISH</span>
+            <span class="panel-annotation font-headline italic text-body-md text-burnt-orange-deep">Sharpening the cut →</span>
+          </div>
+        </article>
+
+        <!-- Panel 04 -->
+        <article class="md:col-span-5 ink-panel bg-ink text-paper p-gutter-lg flex flex-col justify-between gap-gutter-md reveal-panel group">
+          <div class="flex items-center justify-between border-b border-paper/30 pb-2">
+            <span class="bg-burnt-orange-deep text-on-burnt-orange-deep font-label text-label-sm px-2 py-0.5 uppercase">PANEL 04</span>
+            <span class="font-label text-label-sm uppercase text-muted-beige">EXPANSION</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md font-bold text-paper">
+              Expanded into creative media, real estate content and brand communication.
+            </h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-beige">
+              Brought narrative rhythm to architectural films, wedding storytelling, and brand campaigns—proving every subject deserves cinema-grade care.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-paper/30 flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-muted-beige">TO BE CONTINUED</span>
+            <span class="material-symbols-outlined text-burnt-orange" aria-hidden="true">east</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER THREE — THE CREATIVE ARSENAL
+         ========================================================= -->
+    <section id="skills" data-chapter="CH. 03 — ARSENAL" class="max-w-7xl mx-auto px-gutter-lg py-16 border-b-2 border-ink">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
+        <div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-burnt-orange-deep block mb-2">CHAPTER 03 — THE CREATIVE ARSENAL</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink">
+            &#34;THE TOOLS BEHIND THE STORY.&#34;
+          </h2>
+        </div>
+        <p class="font-headline italic text-headline-md text-ink-soft max-w-md">
+          No arbitrary percentages—just the craft, software, and storytelling instincts used on every frame.
+        </p>
+      </div>
+
+      <!-- 9 Graphic-Novel Tool Specimen Plates -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <!-- 1. Adobe Premiere Pro -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="bg-ink text-paper font-display text-title-lg px-2.5 py-0.5">Pr</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">content_cut</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Adobe Premiere Pro</h3>
+            <p class="font-body text-body-md text-ink-soft">Primary NLE timeline for narrative pacing, multi-cam cuts, and rhythmic assembly.</p>
+          </div>
+          <!-- Visual Timeline Motif -->
+          <div class="flex items-center gap-1 pt-2 border-t border-ink" aria-hidden="true">
+            <span class="h-2.5 w-10 bg-ink"></span>
+            <span class="h-2.5 w-16 bg-burnt-orange-deep"></span>
+            <span class="h-2.5 w-6 bg-muted-beige border border-ink"></span>
+            <span class="h-2.5 w-12 bg-ink"></span>
+          </div>
+        </div>
+
+        <!-- 2. Adobe After Effects -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="bg-ink text-paper font-display text-title-lg px-2.5 py-0.5">Ae</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">animation</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Adobe After Effects</h3>
+            <p class="font-body text-body-md text-ink-soft">Kinetic typography, title sequences, cleanups, and graphic motion overlays.</p>
+          </div>
+          <!-- Keyframe Motif -->
+          <div class="flex items-center justify-between pt-2 border-t border-ink" aria-hidden="true">
+            <span class="w-2.5 h-2.5 bg-burnt-orange-deep rotate-45 inline-block"></span>
+            <span class="h-0.5 flex-1 bg-ink mx-2"></span>
+            <span class="w-2.5 h-2.5 bg-ink rotate-45 inline-block"></span>
+            <span class="h-0.5 flex-1 bg-ink mx-2"></span>
+            <span class="w-2.5 h-2.5 bg-burnt-orange-deep rotate-45 inline-block"></span>
+          </div>
+        </div>
+
+        <!-- 3. Video Editing -->
+        <div class="ink-panel-interactive bg-muted-beige p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">03 / CRAFT</span>
+            <span class="material-symbols-outlined text-ink text-2xl" aria-hidden="true">movie_edit</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Video Editing</h3>
+            <p class="font-body text-body-md text-ink-soft">Story-first assembly, sound-bridge transitions, and emotional beat control.</p>
+          </div>
+          <span class="font-headline italic text-body-md text-burnt-orange-deep pt-2 border-t border-ink">&#34;Cut on the blink, not the beat.&#34;</span>
+        </div>
+
+        <!-- 4. Colour Grading -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">04 / TONE</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">palette</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Colour Grading</h3>
+            <p class="font-body text-body-md text-ink-soft">Mood-driven look development, skin-tone balance, and print-inspired contrast.</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-ink" aria-hidden="true">
+            <span class="w-5 h-5 rounded-full bg-paper border border-ink"></span>
+            <span class="w-5 h-5 rounded-full bg-muted-beige border border-ink"></span>
+            <span class="w-5 h-5 rounded-full bg-burnt-orange border border-ink"></span>
+            <span class="w-5 h-5 rounded-full bg-ink border border-ink"></span>
+          </div>
+        </div>
+
+        <!-- 5. Content Writing -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">05 / SCRIPT</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">edit_note</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Content Writing</h3>
+            <p class="font-body text-body-md text-ink-soft">Voiceover scripts, editorial hooks, and concise copy rooted in journalism training.</p>
+          </div>
+          <span class="font-headline italic text-body-md text-ink-soft pt-2 border-t border-ink">BA Journalism foundation</span>
+        </div>
+
+        <!-- 6. Social Media Management -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">06 / REACH</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">campaign</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Social Media Management</h3>
+            <p class="font-body text-body-md text-ink-soft">Publishing calendars, format adaptation, and audience-focused rollout strategy.</p>
+          </div>
+          <span class="font-label text-label-sm uppercase text-burnt-orange-deep pt-2 border-t border-ink">Reels · Shorts · Campaigns</span>
+        </div>
+
+        <!-- 7. Video Production -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">07 / SET</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">videocam</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Video Production</h3>
+            <p class="font-body text-body-md text-ink-soft">Pre-production planning, shot lists, on-set framing, and post-production handoff.</p>
+          </div>
+          <span class="font-label text-label-sm uppercase text-muted-grey pt-2 border-t border-ink">Concept to Final Master</span>
+        </div>
+
+        <!-- 8. Storytelling -->
+        <div class="ink-panel-interactive bg-ink text-paper p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-paper px-2 py-0.5 text-paper">08 / CORE</span>
+            <span class="material-symbols-outlined text-burnt-orange text-2xl" aria-hidden="true">auto_stories</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-paper mb-1">Storytelling</h3>
+            <p class="font-body text-body-md text-muted-beige">Finding the human arc inside documentaries, brand films, and architectural tours.</p>
+          </div>
+          <span class="font-headline italic text-body-md text-paper pt-2 border-t border-paper/30">Every frame earns its place.</span>
+        </div>
+
+        <!-- 9. Digital Content Creation -->
+        <div class="ink-panel-interactive bg-paper-elevated p-gutter-lg flex flex-col justify-between gap-gutter-md group reveal-panel">
+          <div class="flex items-start justify-between">
+            <span class="font-label text-label-sm uppercase border border-ink px-2 py-0.5 bg-paper">09 / DIGITAL</span>
+            <span class="material-symbols-outlined text-burnt-orange-deep text-2xl" aria-hidden="true">bolt</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-ink mb-1">Digital Content Creation</h3>
+            <p class="font-body text-body-md text-ink-soft">End-to-end visual assets built for editorial outlets, real estate, and brands.</p>
+          </div>
+          <span class="font-label text-label-sm uppercase text-muted-grey pt-2 border-t border-ink">Multi-format Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER FOUR — SELECTED WORK
+         ========================================================= -->
+    <section id="work" data-chapter="CH. 04 — WORK" class="max-w-7xl mx-auto px-gutter-lg py-16 border-b-2 border-ink">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-8">
+        <div>
+          <span class="font-label text-label-lg uppercase text-burnt-orange-deep block mb-2">CHAPTER 04 — SELECTED WORK</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink">"THE WORK SPEAKS."</h2>
+          <p class="font-body text-body-md text-ink-soft mt-3">Watch selected work directly here, or open any reel on Instagram.</p>
+        </div>
+        <span class="font-label text-label-sm uppercase text-burnt-orange-deep border-2 border-ink px-3 py-2">5 REELS</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg" id="work-grid">
+        <article class="work-card ink-panel-interactive bg-paper-elevated flex flex-col reveal-panel">
+          <div class="work-embed-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/DVK6TJ1DEcO/embed"
+              title="Prajwal Lukose — Instagram Reel 1"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; clipboard-write"
+              referrerpolicy="strict-origin-when-cross-origin"
+              class="instagram-embed"></iframe>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3 border-t-2 border-ink">
+            <div>
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep">SELECTED WORK · 01</span>
+              <h3 class="font-headline text-headline-md font-bold text-ink">REEL 01</h3>
+            </div>
+            <a href="https://www.instagram.com/reel/DVK6TJ1DEcO/" target="_blank" rel="noopener noreferrer"
+               class="font-label text-label-sm uppercase border-2 border-ink px-3 py-2 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap">
+              Open on Instagram ↗
+            </a>
+          </div>
+        </article>
+        <article class="work-card ink-panel-interactive bg-paper-elevated flex flex-col reveal-panel">
+          <div class="work-embed-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/De1prg9SXRg/embed"
+              title="Prajwal Lukose — Instagram Reel 2"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; clipboard-write"
+              referrerpolicy="strict-origin-when-cross-origin"
+              class="instagram-embed"></iframe>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3 border-t-2 border-ink">
+            <div>
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep">SELECTED WORK · 02</span>
+              <h3 class="font-headline text-headline-md font-bold text-ink">REEL 02</h3>
+            </div>
+            <a href="https://www.instagram.com/reel/De1prg9SXRg/" target="_blank" rel="noopener noreferrer"
+               class="font-label text-label-sm uppercase border-2 border-ink px-3 py-2 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap">
+              Open on Instagram ↗
+            </a>
+          </div>
+        </article>
+        <article class="work-card ink-panel-interactive bg-paper-elevated flex flex-col reveal-panel">
+          <div class="work-embed-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/DdG-coRSt9z/embed"
+              title="Prajwal Lukose — Instagram Reel 3"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; clipboard-write"
+              referrerpolicy="strict-origin-when-cross-origin"
+              class="instagram-embed"></iframe>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3 border-t-2 border-ink">
+            <div>
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep">SELECTED WORK · 03</span>
+              <h3 class="font-headline text-headline-md font-bold text-ink">REEL 03</h3>
+            </div>
+            <a href="https://www.instagram.com/reel/DdG-coRSt9z/" target="_blank" rel="noopener noreferrer"
+               class="font-label text-label-sm uppercase border-2 border-ink px-3 py-2 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap">
+              Open on Instagram ↗
+            </a>
+          </div>
+        </article>
+        <article class="work-card ink-panel-interactive bg-paper-elevated flex flex-col reveal-panel">
+          <div class="work-embed-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/DTiONbfE8yf/embed"
+              title="Prajwal Lukose — Instagram Reel 4"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; clipboard-write"
+              referrerpolicy="strict-origin-when-cross-origin"
+              class="instagram-embed"></iframe>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3 border-t-2 border-ink">
+            <div>
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep">SELECTED WORK · 04</span>
+              <h3 class="font-headline text-headline-md font-bold text-ink">REEL 04</h3>
+            </div>
+            <a href="https://www.instagram.com/reel/DTiONbfE8yf/" target="_blank" rel="noopener noreferrer"
+               class="font-label text-label-sm uppercase border-2 border-ink px-3 py-2 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap">
+              Open on Instagram ↗
+            </a>
+          </div>
+        </article>
+        <article class="work-card ink-panel-interactive bg-paper-elevated flex flex-col reveal-panel">
+          <div class="work-embed-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/DN2TXB14l14/embed"
+              title="Prajwal Lukose — Instagram Reel 5"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; clipboard-write"
+              referrerpolicy="strict-origin-when-cross-origin"
+              class="instagram-embed"></iframe>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3 border-t-2 border-ink">
+            <div>
+              <span class="font-label text-label-sm uppercase text-burnt-orange-deep">SELECTED WORK · 05</span>
+              <h3 class="font-headline text-headline-md font-bold text-ink">REEL 05</h3>
+            </div>
+            <a href="https://www.instagram.com/reel/DN2TXB14l14/" target="_blank" rel="noopener noreferrer"
+               class="font-label text-label-sm uppercase border-2 border-ink px-3 py-2 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap">
+              Open on Instagram ↗
+            </a>
+          </div>
+        </article></div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER FIVE — THE JOURNEY (VERTICAL TIMELINE)
+         ========================================================= -->
+    <section id="experience" data-chapter="CH. 05 — JOURNEY" class="max-w-7xl mx-auto px-gutter-lg py-16 border-b-2 border-ink">
+      <div class="mb-12">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-burnt-orange-deep block mb-2">CHAPTER 05 — THE JOURNEY</span>
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink">
+          &#34;EVERY CHAPTER MADE ME BETTER.&#34;
+        </h2>
+      </div>
+
+      <!-- Vertical Illustrated Timeline -->
+      <div class="relative pl-8 md:pl-12 border-l-4 border-ink flex flex-col gap-gutter-xl">
+        <!-- Entry 01 -->
+        <article class="relative ink-panel bg-paper-elevated p-gutter-lg reveal-panel">
+          <div class="absolute -left-[46px] md:-left-[62px] top-6 w-8 h-8 bg-ink text-paper border-2 border-ink flex items-center justify-center font-display text-title-lg">01</div>
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-ink pb-2 mb-3">
+            <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-ink">JANASHAKTI MEDIA</h3>
+            <span class="bg-muted-beige border border-ink px-2.5 py-0.5 font-label text-label-sm uppercase text-ink">2023–2025</span>
+          </div>
+          <p class="font-label text-label-lg uppercase text-burnt-orange-deep mb-2">Video Editor</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+            Digital media, scripting, editing and publishing.
+          </p>
+        </article>
+
+        <!-- Entry 02 -->
+        <article class="relative ink-panel-orange bg-muted-beige p-gutter-lg reveal-panel">
+          <div class="absolute -left-[46px] md:-left-[62px] top-6 w-8 h-8 bg-paper text-ink border-2 border-ink flex items-center justify-center font-display text-title-lg">02</div>
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-ink pb-2 mb-3">
+            <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-ink">MAGIXLAND</h3>
+            <span class="bg-paper border border-ink px-2.5 py-0.5 font-label text-label-sm uppercase text-burnt-orange-deep">2025–2026</span>
+          </div>
+          <p class="font-label text-label-lg uppercase text-ink mb-2">Video Editing &amp; Digital Content</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+            Video editing and digital content for real estate projects.
+          </p>
+        </article>
+        <!-- Entry 03 -->
+        <article class="relative ink-panel bg-paper-elevated p-gutter-lg reveal-panel">
+          <div class="absolute -left-[46px] md:-left-[62px] top-6 w-8 h-8 bg-burnt-orange-deep text-on-burnt-orange-deep border-2 border-ink flex items-center justify-center font-display text-title-lg">03</div>
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-ink pb-2 mb-3">
+            <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-ink">VIVAHATHANTRA</h3>
+            <span class="bg-muted-beige border border-ink px-2.5 py-0.5 font-label text-label-sm uppercase text-ink">2025</span>
+          </div>
+          <p class="font-label text-label-lg uppercase text-burnt-orange-deep mb-2">Video Editor</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+            Editorial wedding film storytelling and post-production.
+          </p>
+        </article>
+
+        <!-- Entry 04 -->
+        <article class="relative ink-panel bg-paper-elevated p-gutter-lg reveal-panel">
+          <div class="absolute -left-[46px] md:-left-[62px] top-6 w-8 h-8 bg-ink text-paper border-2 border-ink flex items-center justify-center font-display text-title-lg">04</div>
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-ink pb-2 mb-3">
+            <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-ink">NANDI GROUPS</h3>
+            <span class="bg-muted-beige border border-ink px-2.5 py-0.5 font-label text-label-sm uppercase text-ink">2026</span>
+          </div>
+          <p class="font-label text-label-lg uppercase text-burnt-orange-deep mb-2">Video Editor</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+            Brand communication and commercial video editing.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER SIX — BEHIND THE FRAMES
+         ========================================================= -->
+    <section id="about" data-chapter="CH. 06 — ABOUT" class="max-w-7xl mx-auto px-gutter-lg py-16 border-b-2 border-ink">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Studio Portrait (6 cols) -->
+        <div class="lg:col-span-6 relative reveal-panel">
+          <div class="ink-panel bg-paper-elevated p-3">
+            <img src="./assets/prajwal-portrait.png" alt="Portrait of Prajwal Lukose" class="w-full h-auto object-cover border-2 border-ink block">
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-ink">BEHIND THE EDIT SUITE</span>
+              <span class="font-headline italic text-body-md text-burnt-orange-deep">Always experimenting with visual ideas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Narrative (6 cols) -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg reveal-panel">
+          <div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-burnt-orange-deep block mb-2">CHAPTER 06 — BEHIND THE FRAMES</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink">
+              &#34;NOT JUST THE PERSON BEHIND THE EDIT.&#34;
+            </h2>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink">
+            Beyond client timelines, Prajwal approaches editing as a form of cinema—studying how pacing, silence, framing, and light shape what an audience feels.
+          </p>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-soft">
+            Drawn to filmmaking, cinema, and visual storytelling, he treats every project as a chance to experiment with creative content and push visual ideas past predictable templates.
+          </p>
+
+          <!-- Interest Stamps -->
+          <div class="border-t-2 border-ink pt-gutter-md">
+            <span class="font-label text-label-sm uppercase text-muted-grey block mb-3">CREATIVE OBSESSIONS</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="border-2 border-ink bg-paper-elevated px-3 py-1.5 font-label text-label-sm uppercase">Filmmaking</span>
+              <span class="border-2 border-ink bg-paper-elevated px-3 py-1.5 font-label text-label-sm uppercase">Cinema</span>
+              <span class="border-2 border-ink bg-muted-beige px-3 py-1.5 font-label text-label-sm uppercase">Visual Storytelling</span>
+              <span class="border-2 border-ink bg-paper-elevated px-3 py-1.5 font-label text-label-sm uppercase">Creative Content</span>
+              <span class="border-2 border-ink bg-burnt-orange-deep text-on-burnt-orange-deep px-3 py-1.5 font-label text-label-sm uppercase">Visual Experimentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER SEVEN — END CREDITS
+         ========================================================= -->
+    <footer id="contact" data-chapter="CH. 07 — CREDITS" class="bg-ink text-paper py-16">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <!-- Closing Masthead -->
+        <div class="border-b border-paper/25 pb-10 mb-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.8fr)] lg:items-end gap-8 lg:gap-12">
+          <div>
+            <span class="inline-block bg-burnt-orange-deep text-on-burnt-orange-deep px-2.5 py-0.5 font-label text-label-lg uppercase mb-2">CHAPTER 07 — END CREDITS</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-paper max-w-4xl leading-[0.92] break-words">
+              &#34;YOUR STORY COULD BE THE NEXT ONE.&#34;
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-beige max-w-xl mt-3">
+              Have a project, a story or an interesting idea? Let&#39;s create something worth watching.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-gutter-md w-full lg:max-w-xs">
+            <button type="button" id="open-project-modal-btn" class="w-full justify-center inline-flex items-center gap-gutter-sm bg-burnt-orange-deep text-on-burnt-orange-deep border-2 border-paper px-gutter-lg py-3.5 font-label text-label-lg uppercase hover:bg-paper hover:text-ink transition-colors duration-ink-snap">
+              <span>Start a Project</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">east</span>
+            </button>
+
+            <a href="./assets/Prajwal-Lukose-Resume.pdf" download="Prajwal-Lukose-Resume.pdf" id="download-resume-btn" data-direct-resume-download="true" class="w-full justify-center inline-flex items-center gap-gutter-sm border-2 border-paper px-gutter-lg py-3.5 font-label text-label-lg uppercase hover:bg-paper hover:text-ink transition-colors duration-ink-snap">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+              <span>Download Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Credits Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-10 border-b border-paper/25">
+          <div>
+            <span class="font-label text-label-sm uppercase text-muted-beige block mb-2">DIRECT CONTACT</span>
+            <ul class="flex flex-col gap-2 font-body text-body-md">
+              <li>
+                <a href="mailto:prjwallukose@gmail.com" class="hover:text-muted-beige transition-colors">prjwallukose@gmail.com</a>
+              </li>
+              <li>
+                <a href="tel:+918618241227" class="hover:text-muted-beige transition-colors">+91 86182 41227</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <span class="font-label text-label-sm uppercase text-muted-beige block mb-2">LET'S CONNECT</span>
+            <a href="https://wa.me/918618241227?text=Hi%20Prajwal%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-body text-body-md hover:text-burnt-orange transition-colors">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span> WhatsApp — Chat with me
+            </a>
+          </div>
+
+          <div>
+            <span class="font-label text-label-sm uppercase text-muted-beige block mb-2">COLOPHON</span>
+            <p class="font-body text-body-md text-muted-beige">
+              Issue No. 001 — Portfolio of Prajwal Lukose. Written, edited, and art-directed in Bengaluru.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm uppercase text-muted-beige">
+          <span>FIN. — ISSUE NO. 001</span>
+          <a href="#home" class="hover:text-burnt-orange transition-colors">BACK TO COVER ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       CASE STUDY MODAL (COMPONENT: modal-standard)
+       ========================================================= -->
+  <dialog id="case-study-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="case-title" class="bg-paper text-ink border-2 border-ink ink-panel max-w-3xl w-full p-gutter-lg m-auto">
+    <header class="flex items-start justify-between gap-gutter-md border-b-2 border-ink pb-gutter-md mb-gutter-lg">
+      <div>
+        <span id="case-category" class="font-label text-label-sm uppercase text-burnt-orange-deep block mb-1">CATEGORY</span>
+        <h2 id="case-title" class="font-headline text-headline-lg font-bold text-ink">Project Title</h2>
+        <p id="case-context" class="font-body text-body-md text-ink-soft">Context · Timeline</p>
+      </div>
+      <button type="button" id="close-case-btn" aria-label="Close case study" class="inline-flex items-center justify-center w-10 h-10 border-2 border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-ink-snap">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Video Embed Placeholder + Still -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="border-2 border-ink bg-ink text-paper p-gutter-lg flex flex-col items-center justify-center text-center min-h-[180px]">
+          <span class="material-symbols-outlined text-4xl text-burnt-orange mb-2" aria-hidden="true">play_circle</span>
+          <span class="font-label text-label-sm uppercase">VIDEO EMBED PLACEHOLDER</span>
+          <span class="font-body text-body-md text-muted-beige mt-1">Paste Vimeo / YouTube embed here</span>
+        </div>
+        <div class="border-2 border-ink overflow-hidden bg-paper-elevated">
+          <img id="case-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBra-OnOl2BWuXST2E8zr-6egPBYLD0FtQWfuKWV3PsEj9QPy7OhzkzshqvNldmsGiiVc8USvsKGMdUJIeD2lHeHVNbogzrfdRO6LJ3o13MdkQHPvXeFC6G_9EIZwomk50HR1yMkBwB6t8SwG0xS7_tSbPTwoGIPLIZBsBCj78TUljJoRC9P9UlJNC3GhxQLYjA_oqHYbz1Q6HRSv9S9xSD-FUbX8aGlzSP4w2dPRgDBZ4Bkn4A3RwK7A" alt="Project visual still" class="w-full h-full object-cover min-h-[180px]">
+        </div>
+      </div>
+
+      <!-- Case Study Breakdown (Editable Placeholders) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="border-2 border-ink bg-paper-elevated p-gutter-md">
+          <span class="font-label text-label-sm uppercase text-burnt-orange-deep block mb-1">OBJECTIVES</span>
+          <p id="case-objectives" class="font-body text-body-md text-ink-soft">[Editable placeholder: Define the client goal and narrative brief.]</p>
+        </div>
+        <div class="border-2 border-ink bg-paper-elevated p-gutter-md">
+          <span class="font-label text-label-sm uppercase text-burnt-orange-deep block mb-1">CREATIVE APPROACH</span>
+          <p id="case-approach" class="font-body text-body-md text-ink-soft">[Editable placeholder: Describe pacing, editing structure, and color direction.]</p>
+        </div>
+        <div class="border-2 border-ink bg-muted-beige p-gutter-md">
+          <span class="font-label text-label-sm uppercase text-ink block mb-1">FINAL DELIVERABLES</span>
+          <p id="case-deliverables" class="font-body text-body-md text-ink">[Editable placeholder: List final cut formats, aspect ratios, and runtime.]</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-gutter-lg pt-gutter-md border-t border-ink flex justify-end">
+      <button type="button" id="close-case-footer-btn" class="px-gutter-lg py-2.5 border-2 border-ink bg-ink text-paper font-label text-label-lg uppercase hover:bg-burnt-orange-deep transition-colors">
+        Close Frame
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- =========================================================
+       NAVIGATION INDEX DRAWER (COMPONENT: modal-drawer)
+       ========================================================= -->
+  <dialog id="nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="bg-paper text-ink border-l-2 border-ink p-gutter-lg w-80 max-w-full ml-auto h-full m-0">
+    <header class="flex items-center justify-between border-b-2 border-ink pb-gutter-md mb-gutter-lg">
+      <h2 id="drawer-title" class="font-title text-title-lg uppercase">INDEX — ISSUE 001</h2>
+      <button type="button" id="close-menu-btn" aria-label="Close navigation" class="inline-flex items-center justify-center w-10 h-10 border-2 border-ink bg-paper text-ink hover:bg-ink hover:text-paper">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-md font-display text-display-lg-mobile uppercase">
+      <a href="#home" class="drawer-link hover:text-burnt-orange-deep">01. HOME</a>
+      <a href="#story" class="drawer-link hover:text-burnt-orange-deep">02. STORY</a>
+      <a href="#skills" class="drawer-link hover:text-burnt-orange-deep">03. SKILLS</a>
+      <a href="#work" class="drawer-link hover:text-burnt-orange-deep">04. WORK</a>
+      <a href="#experience" class="drawer-link hover:text-burnt-orange-deep">05. EXPERIENCE</a>
+      <a href="#about" class="drawer-link hover:text-burnt-orange-deep">06. ABOUT</a>
+      <a href="#contact" class="drawer-link hover:text-burnt-orange-deep">07. CONTACT</a>
+    </nav>
+  </dialog>
+
+  <!-- =========================================================
+       START A PROJECT / RESUME DIALOG
+       ========================================================= -->
+  <dialog id="action-dialog" aria-labelledby="action-dialog-title" class="bg-paper text-ink border-2 border-ink ink-panel max-w-lg w-full p-gutter-lg m-auto">
+    <header class="flex items-center justify-between border-b-2 border-ink pb-gutter-sm mb-gutter-md">
+      <h2 id="action-dialog-title" class="font-title text-title-lg uppercase">START A PROJECT</h2>
+      <button type="button" id="close-action-btn" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 border-2 border-ink bg-paper text-ink">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <p id="action-dialog-body" class="font-body text-body-md text-ink-soft mb-gutter-md">
+      Reach Prajwal directly at <strong class="text-ink">prjwallukose@gmail.com</strong> or <strong class="text-ink">+91 86182 41227</strong> to discuss your film, campaign, or editing brief.
+    </p>
+    <div class="flex justify-end gap-gutter-sm">
+      <a id="action-dialog-cta" href="mailto:prjwallukose@gmail.com" class="px-gutter-lg py-2.5 bg-ink text-paper border-2 border-ink font-label text-label-lg uppercase">
+        Email Prajwal
+      </a>
+    </div>
+  </dialog>
+
+  
+
+
+
+  
+
+
+  
+  <script src="./script.js" defer></script>\n</body></html>

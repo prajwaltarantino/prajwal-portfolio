@@ -1,0 +1,244 @@
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Graphic Novel Print Textures */
+    .paper-grain {
+      background-color: #F2EBDD;
+      background-image:
+        radial-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(199, 91, 53, 0.03) 1px, transparent 0);
+      background-size: 24px 24px, 37px 37px;
+      background-position: 0 0, 11px 13px;
+    }
+
+    .halftone-dots {
+      background-image: radial-gradient(#171717 1.15px, transparent 1.15px);
+      background-size: 9px 9px;
+    }
+
+    .halftone-orange {
+      background-image: radial-gradient(#C75B35 1.25px, transparent 1.25px);
+      background-size: 10px 10px;
+    }
+
+    /* Ink Borders & Offset Print Shadows */
+    .ink-panel {
+      border: 2px solid #171717;
+      box-shadow: 6px 6px 0px #171717;
+    }
+
+    .ink-panel-orange {
+      border: 2px solid #171717;
+      box-shadow: 6px 6px 0px #C75B35;
+    }
+
+    .ink-panel-interactive {
+      border: 2px solid #171717;
+      box-shadow: 6px 6px 0px #171717;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .ink-panel-interactive:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px #C75B35;
+    }
+
+    .ink-btn-shadow {
+      box-shadow: 4px 4px 0px #C75B35;
+    }
+
+    .ink-btn-shadow-dark {
+      box-shadow: 4px 4px 0px #171717;
+    }
+
+    /* Imperfect Hand-Inked Frame Accent */
+    .ink-frame-rough {
+      border: 2px solid #171717;
+      outline: 1px solid #171717;
+      outline-offset: 3px;
+    }
+
+    /* Hover Annotation Reveal */
+    .panel-annotation {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+    }
+    .group:hover .panel-annotation,
+    .group:focus-within .panel-annotation {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal-panel {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-panel.is-hidden-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-panel,
+      .ink-panel-interactive,
+      .panel-annotation {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 23, 23, 0.78);
+    }
+
+    /* Functional polish layered over the Stitch design */
+    .reveal-panel { opacity: 0; transform: translateY(16px); transition: opacity 420ms cubic-bezier(.22,1,.36,1), transform 420ms cubic-bezier(.22,1,.36,1); }
+    .reveal-panel.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal-panel { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto !important; } }
+
+    /* Responsive graphic-novel scroll reveals: same motion system on touch and desktop */
+    .reveal-panel { will-change: opacity, transform; }
+    #work-grid .work-card:nth-child(2n) { transition-delay: 70ms; }
+    #work-grid .work-card:nth-child(3n) { transition-delay: 130ms; }
+    #experience article:nth-child(2n) { transition-delay: 70ms; }
+    #experience article:nth-child(3n) { transition-delay: 130ms; }
+    @media (max-width: 767px) {
+      .reveal-panel { transform: translateY(22px); transition-duration: 520ms; }
+      #work-grid .work-card, #experience article { transition-delay: 0ms; }
+      #contact .font-display { font-size: clamp(2.6rem, 11vw, 4.4rem); }
+    }
+\n
+
+/* Instagram embeds: native reel content, no generated placeholder artwork */
+#work-grid { align-items: start; }
+.work-card { min-width: 0; overflow: hidden; }
+.work-embed-wrap {
+  width: 100%;
+  min-height: 420px;
+  background: #e9e2d4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.instagram-embed {
+  width: 100%;
+  max-width: 540px;
+  height: 650px;
+  border: 0;
+  background: #f7f0e2;
+}
+@media (max-width: 640px) {
+  .work-embed-wrap { min-height: 520px; }
+  .instagram-embed { height: 610px; }
+}
+@media (min-width: 1280px) {
+  .instagram-embed { height: 650px; }
+}
+
+/* Scroll storytelling: reveal panels on both pointer and touch devices */
+.reveal-panel {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 650ms cubic-bezier(.2,.75,.25,1), transform 650ms cubic-bezier(.2,.75,.25,1);
+}
+.reveal-panel.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+.reveal-panel:nth-child(even) { transition-delay: 90ms; }
+@media (max-width: 767px) {
+  .reveal-panel { transform: translate3d(0,20px,0); transition-duration: 560ms; }
+  .reveal-panel:nth-child(even) { transition-delay: 0ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-panel, .reveal-panel.is-visible {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   QUIET COMIC MOTION — subtle, local reveals
+   ========================================================== */
+html { scroll-behavior: smooth; }
+
+.comic-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 650ms ease, transform 700ms cubic-bezier(.2,.7,.25,1);
+  transition-delay: var(--comic-delay, 0ms);
+  will-change: opacity, transform;
+}
+.comic-reveal.comic-in {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+
+/* A quiet ink outline settles into place with each panel. */
+.comic-frame { position: relative; isolation: isolate; }
+.comic-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(23,23,23,.72);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  transition-delay: calc(var(--comic-delay, 0ms) + 80ms);
+}
+.comic-frame.comic-in::after { opacity: 1; }
+
+/* Photos remain natural; only a very light print texture fades away. */
+.comic-image-wrap { position: relative; overflow: hidden; isolation: isolate; }
+.comic-image-wrap img {
+  transform: scale(1.015);
+  transition: transform 900ms cubic-bezier(.2,.7,.25,1);
+}
+.comic-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .12;
+  background-image: radial-gradient(rgba(23,23,23,.55) .65px, transparent .9px);
+  background-size: 7px 7px;
+  mix-blend-mode: multiply;
+  transition: opacity 700ms ease;
+}
+.comic-image-wrap.comic-image-in img { transform: scale(1); }
+.comic-image-wrap.comic-image-in::after { opacity: 0; }
+
+/* Headings stay readable immediately; no dramatic text wipe. */
+.comic-title {
+  opacity: .72;
+  transform: translateY(5px);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+.comic-title.comic-title-in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 767px) {
+  .comic-reveal { transform: translate3d(0, 12px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .comic-reveal, .comic-title, .comic-image-wrap img, .comic-image-wrap::after, .comic-frame::after {
+    opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important;
+  }
+}
