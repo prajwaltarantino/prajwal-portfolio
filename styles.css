@@ -242,3 +242,301 @@ html { scroll-behavior: smooth; }
     opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important;
   }
 }
+
+
+/* Creative reel poster cards — replaces cramped Instagram iframe embeds */
+#work-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 22px;
+}
+.reel-poster {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid #171717;
+  background: #F7F0E2;
+  box-shadow: 5px 5px 0 #171717;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  overflow: hidden;
+}
+.reel-poster:hover {
+  transform: translate(-3px, -4px);
+  box-shadow: 9px 9px 0 #171717;
+}
+.reel-poster-art {
+  position: relative;
+  min-height: 340px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  background-color: #F2EBDD;
+  background-image: radial-gradient(#17171722 0.8px, transparent 0.8px);
+  background-size: 11px 11px;
+}
+.reel-poster-art::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #171717;
+  z-index: -1;
+}
+.reel-poster-top {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 7px 9px;
+  background: #171717;
+  color: #F2EBDD;
+  font: 700 10px/1.2 Commissioner, sans-serif;
+  letter-spacing: 1.1px;
+}
+.reel-poster-number {
+  position: absolute;
+  top: 44px;
+  left: 18px;
+  font: 800 clamp(76px, 10vw, 118px)/.9 "Barlow Condensed", sans-serif;
+  color: #C75B35;
+  -webkit-text-stroke: 1px #171717;
+  text-shadow: 3px 3px 0 #171717;
+}
+.reel-poster-frame {
+  position: absolute;
+  width: 62%;
+  height: 52%;
+  top: 23%;
+  right: 9%;
+  display: grid;
+  place-items: center;
+  transform: rotate(7deg);
+  background: #C75B35;
+  border: 3px solid #171717;
+  box-shadow: 8px 8px 0 #171717;
+}
+.reel-poster-frame-inner {
+  width: 78%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+  background: #F2EBDD;
+  border: 2px solid #171717;
+  color: #171717;
+  font: 800 clamp(24px, 4vw, 38px)/1 "Barlow Condensed", sans-serif;
+  letter-spacing: 2px;
+  transform: rotate(-7deg);
+}
+.reel-poster-play {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border: 2px solid #171717;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  background: #F2EBDD;
+  color: #171717;
+  box-shadow: 3px 3px 0 #171717;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.reel-poster:hover .reel-poster-play {
+  transform: translate(-50%, -50%) scale(1.12) rotate(4deg);
+  background: #fff;
+}
+.reel-poster-bottom {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 13px 12px 12px;
+  background: #F2EBDD;
+  border: 2px solid #171717;
+  box-shadow: 4px 4px 0 #171717;
+}
+.reel-poster-bottom h3 {
+  margin: 0 0 5px;
+  font: 800 25px/.95 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+}
+.reel-poster-bottom span {
+  display: block;
+  font: 500 10px/1.4 Commissioner, sans-serif;
+  color: #5F5E5E;
+}
+.reel-poster-meta {
+  padding: 11px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 9px/1.3 Commissioner, sans-serif;
+  letter-spacing: .7px;
+  border-top: 2px solid #171717;
+  background: #F7F0E2;
+}
+.reel-poster-2 .reel-poster-art,
+.reel-poster-4 .reel-poster-art { background-color: #D9CCB6; }
+.reel-poster-2 .reel-poster-frame,
+.reel-poster-4 .reel-poster-frame { background: #171717; }
+.reel-poster-2 .reel-poster-frame-inner,
+.reel-poster-4 .reel-poster-frame-inner { color: #C75B35; }
+.reel-poster-3 .reel-poster-art { background-color: #C75B35; }
+.reel-poster-3 .reel-poster-number { color: #F2EBDD; }
+.reel-poster-3 .reel-poster-frame { background: #D9CCB6; }
+.reel-poster-5 .reel-poster-art { background-color: #171717; }
+.reel-poster-5 .reel-poster-top { background: #C75B35; }
+.reel-poster-5 .reel-poster-number { color: #F2EBDD; }
+.reel-poster-5 .reel-poster-frame { background: #F2EBDD; }
+.reel-poster-5 .reel-poster-frame-inner { background: #C75B35; color: #F2EBDD; }
+@media (max-width: 640px) {
+  .reel-poster-art { min-height: 300px; }
+  .reel-poster-number { font-size: 92px; }
+  .reel-poster-meta { font-size: 8px; }
+}
+
+
+/* Actual Instagram reel covers in a restrained graphic-novel gallery */
+#work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.work-image-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid #171717;
+  background: #D9CCB6;
+  color: #F2EBDD;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 #171717;
+  isolation: isolate;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.work-image-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 8px 8px 0 #171717;
+}
+.work-image-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(23,23,23,.14) 0%, transparent 35%, rgba(23,23,23,.82) 100%);
+}
+.work-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 350ms cubic-bezier(.2,0,0,1);
+}
+.work-image-card:hover .work-image {
+  transform: scale(1.045);
+}
+.work-image-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.work-image-category {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 8px;
+  background: #C75B35;
+  color: #fffaf0;
+  border: 1px solid #171717;
+  font: 700 9px/1.3 Commissioner, sans-serif;
+  letter-spacing: .8px;
+}
+.work-image-overlay h3 {
+  margin: 0;
+  color: #fffaf0;
+  font: 800 clamp(22px, 2.2vw, 32px)/.98 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  text-shadow: 1px 2px 3px rgba(0,0,0,.25);
+}
+.work-image-action {
+  margin-top: 3px;
+  color: #fffaf0;
+  font: 700 10px/1.2 Commissioner, sans-serif;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #fffaf0;
+  padding-bottom: 3px;
+}
+@media (max-width: 900px) {
+  #work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  #work-grid { grid-template-columns: 1fr; gap: 18px; }
+  .work-image-card { aspect-ratio: 4 / 5; }
+  .work-image-overlay { padding: 16px 14px 13px; }
+}
+
+
+/* Clear video affordance: make every portfolio image read as playable */
+.work-image-play {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px 10px 11px;
+  border: 2px solid #171717;
+  border-radius: 999px;
+  background: rgba(242, 235, 221, .96);
+  color: #171717;
+  box-shadow: 3px 3px 0 #171717;
+  font: 800 11px/1 Commissioner, sans-serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.work-image-play-icon {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #171717;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+  background: #C75B35;
+  color: #fffaf0;
+  font-size: 11px;
+}
+.work-image-card:hover .work-image-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #fffaf0;
+  box-shadow: 5px 5px 0 #171717;
+}
+.work-image-card:focus-visible {
+  outline: 4px solid #C75B35;
+  outline-offset: 5px;
+}
+@media (max-width: 560px) {
+  .work-image-play {
+    top: 42%;
+    font-size: 10px;
+    padding: 8px 12px 8px 9px;
+  }
+}
